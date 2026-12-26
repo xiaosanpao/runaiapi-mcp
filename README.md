@@ -1,0 +1,106 @@
+# RunAIAPI MCP Server
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![RunAIAPI MCP server](https://glama.ai/mcp/servers/xiaosanpao/runaiapi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/xiaosanpao/runaiapi-mcp)
+
+Official open-source **Model Context Protocol (MCP)** server for **[RunAIAPI](https://runaiapi.com/)** — a unified AI API gateway covering OpenAI-/Anthropic-compatible LLMs alongside image generation and async video generation behind one API key.
+
+- **Official MCP Docs**: https://runaiapi.com/mcp (Chinese: https://runaiapi.com/zh/mcp)
+- **Hosted Remote Streamable HTTP Endpoint**: `https://runaiapi.com/api/mcp`
+- **Official MCP Registry ID**: `com.runaiapi/mcp`
+- **Free 47-Model API Cost Calculator (no login)**: https://runaiapi.com/tools/cost-calculator
+
+---
+
+## Tools (6)
+
+| Tool | Auth | Description |
+| --- | --- | --- |
+| `list_models` | None (keyless) | List available models across chat, image, video, and audio TTS with category/family filters. |
+| `estimate_video_cost` | None (keyless) | Calculate exact USD pricing for Seedance, Kling, Vidu, Wan, Hailuo, and HappyHorse by resolution and duration. |
+| `chat_completion` | Bearer API Key | Run chat and coding completions across Claude, Codex, GPT, DeepSeek, Kimi, GLM, Qwen, Grok, and Gemini. |
+| `generate_image` | Bearer API Key | Generate images via Nano Banana, GPT Image, Seedream, and Qwen Image. |
+| `create_video_task` | Bearer API Key | Submit async text-to-video or image-to-video jobs (returns `task_id`). |
+| `get_video_task` | Bearer API Key | Poll async video job status and retrieve the final MP4 URL. |
+
+---
+
+## Option 1: Hosted Remote MCP (Zero Install)
+
+Clients that support Streamable HTTP MCP (Claude Code, Cursor, Codex CLI, VS Code) can connect directly without installing anything:
+
+```bash
+claude mcp add --transport http runaiapi https://runaiapi.com/api/mcp \
+  --header "Authorization: Bearer YOUR_RUNAIAPI_KEY"
+```
+
+Or omit the `Authorization` header to use the keyless `list_models` and `estimate_video_cost` tools immediately.
+
+---
+
+## Option 2: Local `stdio` MCP Server (This Repo)
+
+For MCP hosts that require a local `stdio` process:
+
+### Run via `npx`
+
+```json
+{
+  "mcpServers": {
+    "runaiapi": {
+      "command": "npx",
+      "args": ["-y", "github:xiaosanpao/runaiapi-mcp"],
+      "env": {
+        "RUNAIAPI_API_KEY": "your-runaiapi-key-optional-for-read-tools"
+      }
+    }
+  }
+}
+```
+
+### Build from source
+
+```bash
+git clone https://github.com/xiaosanpao/runaiapi-mcp.git
+cd runaiapi-mcp
+npm install
+npm run build
+npm start
+```
+
+### Environment Variables
+
+| Variable | Required | Default | Description |
+| --- | --- | --- | --- |
+| `RUNAIAPI_API_KEY` | Optional | — | RunAIAPI Bearer key (`https://runaiapi.com/`). Not required for `list_models` or `estimate_video_cost`. |
+| `RUNAIAPI_MCP_URL` | Optional | `https://runaiapi.com/api/mcp` | Custom MCP JSON-RPC endpoint override. |
+
+---
+
+## Glama MCP Server
+
+You can view this server on the [Glama MCP Server directory](https://glama.ai/mcp/servers/xiaosanpao/runaiapi-mcp) to:
+
+- Browse the server's tools and check its quality score
+- Test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
+
+<a href="https://glama.ai/mcp/servers/xiaosanpao/runaiapi-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/xiaosanpao/runaiapi-mcp/badge" alt="RunAIAPI MCP server" />
+</a>
+
+---
+
+## Development & Testing
+
+```bash
+npm install
+npm run typecheck
+npm run build
+npm test
+```
+
+The test suite verifies header handling, JSON-RPC forwarding, and an end-to-end `stdio` MCP handshake (`initialize` → `tools/list` → keyless `estimate_video_cost` call).
+
+## License
+
+[MIT](LICENSE)
