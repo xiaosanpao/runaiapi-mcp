@@ -8,6 +8,7 @@ Official open-source **Model Context Protocol (MCP)** server for **[RunAIAPI](ht
 - **Official MCP Docs**: https://runaiapi.com/mcp (Chinese: https://runaiapi.com/zh/mcp)
 - **Hosted Remote Streamable HTTP Endpoint**: `https://runaiapi.com/api/mcp`
 - **Official MCP Registry ID**: `com.runaiapi/mcp`
+- **Public Pricing JSON (keyless, all 47 models)**: https://runaiapi.com/pricing.json
 - **Free 47-Model API Cost Calculator (no login)**: https://runaiapi.com/tools/cost-calculator
 
 ---
