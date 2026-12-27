@@ -37,6 +37,37 @@ claude mcp add --transport http runaiapi https://runaiapi.com/api/mcp \
 
 Or omit the `Authorization` header to use the keyless `list_models` and `estimate_video_cost` tools immediately.
 
+### OpenCode (V1 & V2)
+
+Add RunAIAPI as both an OpenAI-compatible model provider and a remote MCP server in your `opencode.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "runaiapi": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "RunAIAPI",
+      "options": {
+        "baseURL": "https://runaiapi.com/api/v1",
+        "apiKey": "{env:RUNAIAPI_API_KEY}"
+      }
+    }
+  },
+  "mcp": {
+    "runaiapi": {
+      "type": "remote",
+      "url": "https://runaiapi.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer {env:RUNAIAPI_API_KEY}"
+      }
+    }
+  }
+}
+```
+
+Works with both **OpenCode V1 and V2** (or omit the `headers` block in `mcp.runaiapi` to call `list_models` and `estimate_video_cost` without an API key).
+
 ---
 
 ## Option 2: Local `stdio` MCP Server (This Repo)
