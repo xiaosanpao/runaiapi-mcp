@@ -37,6 +37,14 @@ claude mcp add --transport http runaiapi https://runaiapi.com/api/mcp \
 
 Or omit the `Authorization` header to use the keyless `list_models` and `estimate_video_cost` tools immediately.
 
+### Example: Generate a Video from Claude Code (Claude Opus 5.5 / 5.6)
+
+With the MCP connected in Claude Code, ask Claude Opus 5.5 / 5.6 to estimate cost first and then render an MP4 clip:
+
+1. `estimate_video_cost` (`model="seedance-2-6"`, `resolution="1080p"`, `duration_seconds=5`) → returns the exact USD quote with no API key required.
+2. `create_video_task` (`model="seedance-2-6"`, `prompt="Macro slow-motion shot of espresso crema swirling into a warm ceramic cup"`, `resolution="1080p"`, `duration=5`) → returns `{ "task_id": "..." }`.
+3. `get_video_task` (`task_id="..."`) → returns the downloadable MP4 URL once completed (failed upstream jobs auto-refund to your balance).
+
 ### OpenCode (V1 & V2)
 
 Add RunAIAPI as both an OpenAI-compatible model provider and a remote MCP server in your `opencode.json`:
