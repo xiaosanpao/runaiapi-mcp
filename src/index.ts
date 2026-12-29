@@ -8,7 +8,7 @@ import {
 import { RunAIAPIClient } from "./client.js";
 
 export const SERVER_NAME = "runaiapi-mcp";
-export const SERVER_VERSION = "1.0.0";
+export const SERVER_VERSION = "1.1.0";
 
 export function createRunAIAPIServer(client = new RunAIAPIClient()): Server {
   const server = new Server(
@@ -68,8 +68,9 @@ async function main(): Promise<void> {
         "Local stdio MCP server for RunAIAPI (https://runaiapi.com/mcp).",
         "",
         "Environment variables:",
-        "  RUNAIAPI_API_KEY   Optional Bearer API key (not needed for list_models / estimate_video_cost)",
-        "  RUNAIAPI_MCP_URL   Override remote MCP endpoint (default: https://runaiapi.com/api/mcp)",
+        "  RUNAIAPI_API_KEY         Optional Bearer API key (not needed for list_models / estimate_video_cost)",
+        "  RUNAIAPI_MCP_URL         Override remote MCP endpoint (default: https://runaiapi.com/api/mcp)",
+        "  RUNAIAPI_MCP_TIMEOUT_MS  Execution timeout in ms for billable tool calls (default: 180000)",
       ].join("\n")
     );
     return;

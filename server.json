@@ -1,0 +1,68 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.runaiapi/mcp",
+  "title": "RunAIAPI",
+  "description": "List models, estimate video cost, and run chat, image, video and audio jobs via RunAIAPI.",
+  "version": "1.1.0",
+  "websiteUrl": "https://runaiapi.com/mcp",
+  "repository": {
+    "url": "https://github.com/xiaosanpao/runaiapi-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://runaiapi.com/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://runaiapi.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://runaiapi.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for read-only discovery tools (list_models, estimate_video_cost). Required as 'Bearer <RUNAIAPI_KEY>' for chat, image, video, and Seed Audio 1.5 tools.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "runaiapi-mcp",
+      "version": "1.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "RUNAIAPI_API_KEY",
+          "description": "Optional RunAIAPI Bearer key for execution tools (omit to use list_models and estimate_video_cost without an account).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "RUNAIAPI_MCP_URL",
+          "description": "Optional override for the remote Streamable HTTP MCP endpoint (default: https://runaiapi.com/api/mcp).",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RUNAIAPI_MCP_TIMEOUT_MS",
+          "description": "Optional timeout in milliseconds for billable tool executions (default: 180000).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

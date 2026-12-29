@@ -1,7 +1,8 @@
 {
   "name": "runaiapi-mcp",
-  "version": "1.0.0",
-  "description": "Official local stdio MCP server and bridge for RunAIAPI — unified AI API gateway for LLM chat, image generation, and async video generation.",
+  "version": "1.1.0",
+  "mcpName": "com.runaiapi/mcp",
+  "description": "MCP server for RunAIAPI: list models, estimate video cost, and run chat, image, video, and Seed Audio 1.5 jobs. Remote HTTP or local stdio.",
   "type": "module",
   "license": "MIT",
   "author": "RunAIAPI <support@runaiapi.com>",
@@ -15,15 +16,14 @@
   },
   "keywords": [
     "mcp",
-    "model-context-protocol",
     "mcp-server",
-    "runaiapi",
-    "ai-gateway",
+    "model-context-protocol",
+    "streamable-http",
     "claude-code",
-    "cursor",
+    "ai-gateway",
+    "text-to-video",
     "seedance",
-    "kling",
-    "deepseek"
+    "kling"
   ],
   "engines": {
     "node": ">=20.0.0"
@@ -35,7 +35,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "server.json"
   ],
   "scripts": {
     "build": "tsc && chmod +x dist/index.js",
