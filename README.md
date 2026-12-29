@@ -5,7 +5,7 @@
 
 Official Model Context Protocol (MCP) server (`com.runaiapi/mcp`) for **[RunAIAPI](https://runaiapi.com/)**. Connect directly to the hosted Streamable HTTP endpoint (`https://runaiapi.com/api/mcp`) or run this repository locally over `stdio` to list models, estimate video cost, and invoke chat, image, async video, and Seed Audio 1.5 tools from MCP clients.
 
-> **Catalog**: 185 models · **Last verified**: `2026-12-29` · **Live pricing JSON**: https://runaiapi.com/pricing.json
+> **Catalog**: 184 models · **Last verified**: `2026-12-29` · **Live pricing JSON**: https://runaiapi.com/pricing.json
 
 ## Official Endpoints
 
