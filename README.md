@@ -3,9 +3,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![RunAIAPI MCP server](https://glama.ai/mcp/servers/xiaosanpao/runaiapi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/xiaosanpao/runaiapi-mcp)
 
-Official Model Context Protocol (MCP) server (`com.runaiapi/mcp`) for **[RunAIAPI](https://runaiapi.com/)**. Connect directly to the hosted Streamable HTTP endpoint (`https://runaiapi.com/api/mcp`) or run this repository locally over `stdio` to list models, estimate video cost, and invoke chat, image, async video, and Seed Audio 1.5 tools from MCP clients.
+Official Model Context Protocol (MCP) server (`com.runaiapi/mcp`) for **[RunAIAPI — Unified AI API](https://runaiapi.com/)**. Connect directly to the hosted Streamable HTTP endpoint (`https://runaiapi.com/api/mcp`) or run this repository locally over `stdio` to list 190+ models, estimate video cost, and invoke chat, coding, image, async video, and Seed Audio 1.5 tools from MCP clients with 0% Stripe top-up fee.
 
-> **Catalog**: 184 models · **Last verified**: `2026-12-29` · **Live pricing JSON**: https://runaiapi.com/pricing.json
+> **Catalog**: 190 models · **Last verified**: `2027-01-02` · **Live pricing**: [AI API Pricing](https://runaiapi.com/pricing) · [JSON Feed](https://runaiapi.com/pricing.json)
 
 ## Official Endpoints
 
@@ -215,7 +215,8 @@ The test suite verifies header handling, execution vs. discovery timeouts, `text
 
 - **MCP Documentation**: [English](https://runaiapi.com/mcp) · [中文](https://runaiapi.com/zh/mcp)
 - **Integration Guides**: [Claude Code](https://runaiapi.com/integrations/claude-code) · [Grok Build](https://runaiapi.com/integrations/grok-build) · [Codex CLI](https://runaiapi.com/integrations/codex-cli) · [Cursor](https://runaiapi.com/integrations/cursor) · [n8n](https://runaiapi.com/integrations/n8n)
-- **Live Pricing & Cost Calculator**: https://runaiapi.com/pricing · https://runaiapi.com/tools/cost-calculator
+- **Unified AI API & Pricing**: [RunAIAPI Unified AI API](https://runaiapi.com/) · [AI API Pricing](https://runaiapi.com/pricing) · [AI API Cost Calculator](https://runaiapi.com/tools/cost-calculator)
+- **Comparisons & Guides**: [OpenRouter Alternative](https://runaiapi.com/alternatives/openrouter) · [fal.ai Alternative](https://runaiapi.com/alternatives/fal-ai) · [Claude Code 5-Hour Limit Overflow Guide](https://runaiapi.com/claude-code-5-hour-limit)
 
 ## License
 
