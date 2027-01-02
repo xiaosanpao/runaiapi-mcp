@@ -218,6 +218,15 @@ test("Stdio MCP server completes initialize, tools/list parity check, and keyles
         Object.keys(fallback.inputSchema.properties ?? {}).sort(),
         `property keys mismatch for ${fallback.name}`
       );
+      for (const [key, liveProp] of Object.entries(live.inputSchema.properties ?? {})) {
+        const fallbackProp = (fallback.inputSchema.properties ?? {})[key];
+        assert.equal(liveProp.type, fallbackProp.type, `type mismatch for ${fallback.name}.${key}`);
+        assert.equal(
+          liveProp.items?.type,
+          fallbackProp.items?.type,
+          `items.type mismatch for ${fallback.name}.${key}`
+        );
+      }
     }
 
     send({

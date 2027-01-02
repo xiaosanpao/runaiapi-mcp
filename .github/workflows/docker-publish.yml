@@ -22,4 +22,4 @@ jobs:
           push: true
           tags: |
             xiaosanpao/runaiapi-mcp:latest
-            xiaosanpao/runaiapi-mcp:1.0.0
+            xiaosanpao/runaiapi-mcp:1.1.0

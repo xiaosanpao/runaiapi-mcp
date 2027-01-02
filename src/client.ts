@@ -35,7 +35,7 @@ export const FALLBACK_TOOLS: McpToolDefinition[] = [
   {
     name: "list_models",
     description:
-      "List available RunAIAPI models across Claude, Codex, OpenAI GPT, DeepSeek, Kimi, GLM, Qwen, Grok, Gemini, Image (Seedream, GPT Image, Nano Banana, Qwen Image), Video (Seedance, Kling, Vidu, Wan, Hailuo, HappyHorse, Veo), and Audio (Seed Audio 1.5, MiniMax Speech 2.6). No API key required.",
+      "List available RunAIAPI models across Claude, Codex, OpenAI GPT, DeepSeek, Kimi, GLM, Qwen, Grok, Gemini, Image (Seedream, GPT Image, Nano Banana, Qwen Image), Video (Seedance, Kling, MAGI-2.5, Vidu, Wan, Hailuo, HappyHorse, Veo), and Audio (Seed Audio 1.5, MiniMax Speech 2.6). No API key required.",
     annotations: {
       title: "List RunAIAPI Models",
       readOnlyHint: true,
@@ -62,7 +62,7 @@ export const FALLBACK_TOOLS: McpToolDefinition[] = [
   {
     name: "estimate_video_cost",
     description:
-      "Calculate estimated USD cost for any RunAIAPI video model (Seedance, Kling, Vidu, Wan, Hailuo H3, HappyHorse, Veo) across its full supported duration range. No API key required.",
+      "Calculate estimated USD cost for any RunAIAPI video model (Seedance, Kling, MAGI-2.5, Vidu, Wan, Hailuo H3, HappyHorse, Veo) across its full supported duration range. No API key required.",
     annotations: {
       title: "Estimate Video Generation Cost",
       readOnlyHint: true,
@@ -76,7 +76,8 @@ export const FALLBACK_TOOLS: McpToolDefinition[] = [
       properties: {
         model: {
           type: "string",
-          description: "Video model ID (e.g. seedance-2-6, kling-4-omni).",
+          description:
+            "Video model ID (e.g. muse-video-2.0, happy-wan, happy-wan-prime, kling-4.5-preview, magi-2.5, seedance-2-6, kling-4-omni, vidu-q3-turbo, wan-3-0, hailuo-h3).",
         },
         resolution: {
           type: "string",
@@ -169,7 +170,7 @@ export const FALLBACK_TOOLS: McpToolDefinition[] = [
   {
     name: "create_video_task",
     description:
-      "Submit an async text-to-video or image-to-video job on Seedance, Kling, Vidu, Wan, Hailuo H3, HappyHorse, or Veo. Returns task_id to poll via get_video_task. Requires Authorization: Bearer <RUNAIAPI_KEY>.",
+      "Submit an async video generation, reference, edit, or extension job on Seedance, Kling (including 4.5 Preview), MAGI-2.5, Muse Video 2.0, HappyWan, Vidu, Wan, Hailuo H3, HappyHorse, or Veo. Returns task_id to poll via get_video_task. Requires Authorization: Bearer <RUNAIAPI_KEY>.",
     annotations: {
       title: "Create Async Video Task",
       readOnlyHint: false,
@@ -183,28 +184,101 @@ export const FALLBACK_TOOLS: McpToolDefinition[] = [
       properties: {
         model: {
           type: "string",
-          description: "Video model ID (e.g. seedance-2-6, kling-4-omni, wan-3-0).",
+          description:
+            "Video model ID (e.g. muse-video-2.0, happy-wan, happy-wan-prime, kling-4.5-preview, magi-2.5, seedance-2-6, kling-4-omni, vidu-q3-turbo, wan-3-0, hailuo-h3).",
         },
         prompt: {
           type: "string",
-          description: "Scene and camera motion prompt.",
+          description:
+            "Scene and camera motion prompt (use @Image1/@Video1/@Audio1 on MAGI-2.5, Muse Video 2.0 & HappyWan; use <<<image_1>>> on Kling 4.5 Preview).",
+        },
+        mode: {
+          type: "string",
+          enum: [
+            "text_to_video",
+            "image_to_video",
+            "reference_to_video",
+            "video_edit",
+            "video_extension",
+          ],
+          description:
+            "Optional explicit generation mode (text_to_video, image_to_video, reference_to_video, video_edit, or video_extension).",
+        },
+        extension_mode: {
+          type: "string",
+          enum: ["forward", "backward"],
+          description:
+            'Required for MAGI-2.5 video_extension: "forward" continues after the end, "backward" generates what leads into the start.',
+        },
+        aspect_ratio: {
+          type: "string",
+          enum: ["auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"],
+          description:
+            "Optional aspect ratio (MAGI-2.5 supports auto in image_to_video and reference_to_video; omit for video_edit and video_extension).",
+        },
+        generate_audio: {
+          type: "boolean",
+          description:
+            "Optional native audio toggle (defaults to true on MAGI-2.5 at no extra cost).",
         },
         image: {
           type: "string",
-          description: "Optional first-frame image URL for image-to-video.",
+          description:
+            "Optional public HTTPS first-frame/reference image URL (required for I2V models and kling-avatar).",
+        },
+        image_urls: {
+          type: "array",
+          items: { type: "string" },
+          description:
+            "Optional public HTTPS image URLs (MAGI-2.5: 1–2 frames for image_to_video, up to 50 references for reference_to_video / video_edit / video_extension).",
+        },
+        video_url: {
+          type: "string",
+          description:
+            "Required source video URL (2–30s public HTTPS) for MAGI-2.5 video_edit or video_extension (@Video1).",
+        },
+        video_urls: {
+          type: "array",
+          items: { type: "string" },
+          description:
+            "Optional public HTTPS reference video URLs (MAGI-2.5: up to 10 in reference_to_video, up to 9 in video_extension).",
+        },
+        audio: {
+          type: "string",
+          description:
+            "Optional public HTTPS audio track URL (required for kling-avatar; optional for Wan/HappyHorse audio-driven video).",
+        },
+        audio_urls: {
+          type: "array",
+          items: { type: "string" },
+          description:
+            "Optional public HTTPS reference audio URLs (MAGI-2.5: up to 10 files, max 30s total).",
         },
         resolution: {
           type: "string",
           enum: ["480p", "720p", "1080p", "4K"],
           default: "720p",
-          description: "Target output video resolution supported by the selected model (defaults to 720p).",
+          description:
+            "Target output video resolution supported by the selected model (defaults to 720p).",
+        },
+        dynamic_range: {
+          type: "string",
+          enum: ["sdr", "hdr"],
+          description: 'Optional 4K dynamic range for happy-wan-prime ("sdr" or "hdr").',
+        },
+        prompt_mode: {
+          type: "string",
+          enum: ["director", "precision"],
+          description:
+            'Optional prompt execution style for kling-4.5-preview ("director" for cinematic pacing or "precision" for literal storyboard adherence).',
         },
         duration: {
           type: "integer",
           minimum: 1,
-          maximum: 30,
+          maximum: 45,
           default: 5,
-          description: "Clip duration in integer seconds within the model supported range.",
+          description:
+            "Clip duration in integer seconds within the model range (Muse Video 2.0 / MAGI-2.5: 4-30s; HappyWan / HappyWan Prime: 2-45s; Kling 4.5 Preview: 3-45s; Seedance 2.0/2.0 Fast: 4-15s; Seedance 2.5/2.6: 4-30s; Kling 3: 3-15s; Kling 4/4 Omni: 3-30s; Vidu Q3: 1-16s; Wan 3.0: 2-30s; Hailuo H3: 4-15s).",
         },
       },
       additionalProperties: false,
